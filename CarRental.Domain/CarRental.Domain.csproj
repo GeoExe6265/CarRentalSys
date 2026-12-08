@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain не имеет ни PackageReference, ни ProjectReference:
+       никакого EF Core, ASP.NET Core и т.д. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CarRental.Domain</RootNamespace>
+  </PropertyGroup>
+
+</Project>
