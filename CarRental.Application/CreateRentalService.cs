@@ -32,7 +32,8 @@ public sealed class CreateRentalService
             throw new InvalidOperationException($"Car {request.CarId} already has a booking during the requested period.");
 
         var totalPrice = car.PricePerDay * period.GetDays();
-        var rental = new Rental(request.UserId, request.CarId, period, totalPrice);
+        var rentalId = rentalRepository.GetNextId();
+        var rental = new Rental(rentalId, request.UserId, request.CarId, period, totalPrice);
         rentalRepository.Add(rental);
         return rental;
     }

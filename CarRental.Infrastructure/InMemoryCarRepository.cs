@@ -9,15 +9,18 @@ public sealed class InMemoryCarRepository : ICarRepository
 
     public InMemoryCarRepository()
     {
-        var maintenanceCar = new Car("Honda", "Civic", 2021, 45m);
+        var availableCar = new Car(1, "Toyota", "Camry", 2022, 50m);
+        var maintenanceCar = new Car(2, "Honda", "Civic", 2021, 45m);
         maintenanceCar.SendToMaintenance();
 
         cars = new Dictionary<int, Car>
         {
-            [1] = new Car("Toyota", "Camry", 2022, 50m),
-            [2] = maintenanceCar
+            [availableCar.Id] = availableCar,
+            [maintenanceCar.Id] = maintenanceCar
         };
     }
+
+    public IReadOnlyCollection<Car> GetAll() => cars.Values.ToArray();
 
     public Car? GetById(int carId) => cars.GetValueOrDefault(carId);
 }

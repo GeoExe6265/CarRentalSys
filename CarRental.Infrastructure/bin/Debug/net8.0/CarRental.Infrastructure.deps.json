@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "CarRental.Infrastructure/1.0.0": {
+        "dependencies": {
+          "CarRental.Application": "1.0.0",
+          "CarRental.Domain": "1.0.0"
+        },
+        "runtime": {
+          "CarRental.Infrastructure.dll": {}
+        }
+      },
+      "CarRental.Application/1.0.0": {
+        "dependencies": {
+          "CarRental.Domain": "1.0.0"
+        },
+        "runtime": {
+          "CarRental.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "CarRental.Domain/1.0.0": {
+        "runtime": {
+          "CarRental.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CarRental.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CarRental.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CarRental.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
