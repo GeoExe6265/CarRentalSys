@@ -11,6 +11,7 @@ public sealed class InMemoryCarRepository : ICarRepository
     {
         var availableCar = new Car(1, "Toyota", "Camry", 2022, 50m);
         var maintenanceCar = new Car(2, "Honda", "Civic", 2021, 45m);
+
         maintenanceCar.SendToMaintenance();
 
         cars = new Dictionary<int, Car>

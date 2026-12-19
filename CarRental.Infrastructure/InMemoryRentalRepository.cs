@@ -7,6 +7,7 @@ namespace CarRental.Infrastructure;
 public sealed class InMemoryRentalRepository : IRentalRepository
 {
     private readonly ConcurrentQueue<Rental> rentals = new();
+
     private long lastRentalId;
 
     public IReadOnlyCollection<Rental> GetAll() => rentals.ToArray();
