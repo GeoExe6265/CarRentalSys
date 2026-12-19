@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CarRental — Аренда автомобилей</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="brand" href="/">CarRental</a>
+            <nav aria-label="Разделы страницы">
+                <a href="#catalogue">Каталог</a>
+                <a href="#booking">Бронирование</a>
+                <a href="#rentals">Аренды</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="booking-layout">
+            <section id="catalogue" aria-labelledby="catalogue-title">
+                <h1 id="catalogue-title">Каталог автомобилей</h1>
+                <p id="catalogue-message" class="message" aria-live="polite"></p>
+                <div id="car-list" class="car-list" aria-busy="true">
+                    <p class="empty-state">Загружаем автомобили…</p>
+                </div>
+            </section>
+
+            <section id="booking" class="booking-panel" aria-labelledby="booking-title">
+                <h2 id="booking-title">Бронирование</h2>
+                <form id="booking-form" novalidate>
+                    <p class="selected-car">
+                        <span>Автомобиль</span>
+                        <strong id="selected-car">Выберите автомобиль в каталоге</strong>
+                    </p>
+                    <fieldset id="booking-fields" aria-label="Данные бронирования">
+                        <label for="client">
+                            Клиент
+                            <input id="client" name="client" type="text" required placeholder="Имя или идентификатор">
+                        </label>
+                        <div class="date-fields">
+                            <label for="start">
+                                Начало аренды
+                                <input id="start" name="start" type="datetime-local" required>
+                            </label>
+                            <label for="end">
+                                Конец аренды
+                                <input id="end" name="end" type="datetime-local" required>
+                            </label>
+                        </div>
+                        <div class="price-preview">
+                            <span>Предварительная стоимость</span>
+                            <output id="estimated-price" for="start end">—</output>
+                        </div>
+                        <button type="submit" class="button button-primary submit-button">Создать аренду</button>
+                    </fieldset>
+                </form>
+                <p id="booking-message" class="message" aria-live="polite"></p>
+            </section>
+        </div>
+
+        <section id="rentals" class="rentals-section" aria-labelledby="rentals-title">
+            <h2 id="rentals-title">Аренды</h2>
+            <p id="rental-feedback" class="message" aria-live="polite"></p>
+            <p id="rental-list-message" class="message" aria-live="polite"></p>
+            <div id="rental-list" class="rental-list" aria-busy="true">
+                <p class="empty-state">Загружаем аренды…</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

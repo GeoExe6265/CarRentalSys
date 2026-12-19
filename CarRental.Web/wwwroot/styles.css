@@ -1,0 +1,238 @@
+:root {
+    color-scheme: light;
+    --background: #f4f6fa;
+    --surface: #fff;
+    --text: #17243a;
+    --muted: #51617a;
+    --line: #dce3ee;
+    --primary: #254cbf;
+    --primary-hover: #1b3995;
+    --radius: 14px;
+    font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+}
+
+h1, h2, h3, p, dl, dd, fieldset { margin: 0; }
+a { color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.site-header-inner, .page {
+    width: min(calc(100% - 48px), 1200px);
+    margin-inline: auto;
+}
+
+.site-header-inner {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    color: var(--text);
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover { color: var(--primary); }
+.page { padding-block: 46px 64px; }
+section { scroll-margin-top: 24px; }
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+h1, h2 { line-height: 1.2; letter-spacing: -.025em; }
+h1 { margin-bottom: 20px; font-size: clamp(1.65rem, 4vw, 2.45rem); }
+h2 { margin-bottom: 16px; font-size: 1.45rem; }
+h3 { font-size: 1.16rem; line-height: 1.3; }
+
+.car-list, .rental-list { display: grid; gap: 16px; }
+.car-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.car-card, .booking-panel, .rental-card, .empty-state {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.car-card, .booking-panel, .rental-card { padding: 22px; }
+
+.car-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.car-card.is-selected { border-color: var(--primary); }
+
+.car-card .badge { margin-bottom: 8px; }
+.car-year, .rate-label, .selected-car span, dt { color: var(--muted); font-size: .86rem; }
+.car-rate { margin-block: 12px 10px; font-size: 1.36rem; font-weight: 750; }
+.rate-label { font-weight: 500; }
+.car-card .button { width: 100%; margin-top: auto; }
+
+.badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: #455269;
+    background: #edf1f6;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.badge-positive { color: #17603f; background: #e5f5eb; }
+.badge-warning { color: #80500c; background: #fff2d7; }
+.badge-info { color: #2548a6; background: #e9efff; }
+
+.selected-car {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 16px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: var(--background);
+}
+
+fieldset { min-width: 0; padding: 0; border: 0; }
+label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
+
+input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+}
+
+.date-fields { display: grid; gap: 10px; margin-block: 12px 16px; }
+
+.price-preview {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+output { color: var(--text); font-size: 1.25rem; font-weight: 750; }
+
+.button {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #b7c7f2;
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--primary);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button:hover:not(:disabled) { background: #edf2ff; }
+.button-primary { border-color: var(--primary); background: var(--primary); color: #fff; }
+.button-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.button:disabled { border-color: var(--line); background: #eef1f5; color: #51617a; cursor: default; }
+.submit-button { width: 100%; }
+
+.rentals-section { margin-top: 32px; }
+.rental-card { display: grid; gap: 15px; }
+
+.rental-header, .rental-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.rental-header h3 { overflow-wrap: anywhere; }
+.rental-id { color: var(--muted); font-size: .85rem; font-weight: 650; }
+
+.rental-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.message:not(:empty) {
+    margin-block: 10px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+
+.message[data-kind="error"] { color: #8e2530; background: #ffeff1; }
+.message[data-kind="success"] { color: #17603f; background: #e5f5eb; }
+
+@media (max-width: 900px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .date-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rental-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+    .site-header-inner, .page { width: calc(100% - 32px); }
+    .site-header-inner { align-items: flex-start; flex-direction: column; padding-block: 12px; }
+    nav { column-gap: 16px; }
+    .page { padding-top: 26px; }
+    .car-list, .date-fields { grid-template-columns: 1fr; }
+    .car-card, .booking-panel, .rental-card { padding: 16px; }
+}
