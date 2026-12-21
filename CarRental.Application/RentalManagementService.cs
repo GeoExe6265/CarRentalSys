@@ -5,10 +5,14 @@ namespace CarRental.Application;
 public sealed class RentalManagementService
 {
     private readonly IRentalRepository rentalRepository;
+    private readonly INotificationSender notificationSender;
 
-    public RentalManagementService(IRentalRepository rentalRepository)
+    public RentalManagementService(
+        IRentalRepository rentalRepository,
+        INotificationSender notificationSender)
     {
         this.rentalRepository = rentalRepository;
+        this.notificationSender = notificationSender;
     }
 
     public IReadOnlyCollection<Rental> GetAllRentals() => rentalRepository.GetAll();
@@ -20,6 +24,9 @@ public sealed class RentalManagementService
     {
         var rental = GetRentalById(rentalId);
         rental.Start();
+
+        notificationSender.Send($"Аренда №{rentalId} началась.");
+
         return rental;
     }
 
@@ -27,6 +34,9 @@ public sealed class RentalManagementService
     {
         var rental = GetRentalById(rentalId);
         rental.Complete();
+
+        notificationSender.Send($"Аренда №{rentalId} завершена.");
+
         return rental;
     }
 
@@ -34,6 +44,9 @@ public sealed class RentalManagementService
     {
         var rental = GetRentalById(rentalId);
         rental.Cancel();
+
+        notificationSender.Send($"Аренда №{rentalId} отменена.");
+
         return rental;
     }
 }

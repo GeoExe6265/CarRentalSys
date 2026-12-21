@@ -9,6 +9,7 @@ builder.Services.AddSingleton<IRentalRepository, InMemoryRentalRepository>();
 builder.Services.AddScoped<CreateRentalService>();
 builder.Services.AddScoped<CarCatalogueService>();
 builder.Services.AddScoped<RentalManagementService>();
+builder.Services.AddScoped<INotificationSender, ConsoleNotificationSender>();
 
 var app = builder.Build();
 

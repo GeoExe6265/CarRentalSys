@@ -6,11 +6,16 @@ public sealed class CreateRentalService
 {
     private readonly ICarRepository carRepository;
     private readonly IRentalRepository rentalRepository;
+    private readonly INotificationSender notificationSender;
 
-    public CreateRentalService(ICarRepository carRepository, IRentalRepository rentalRepository)
+    public CreateRentalService(
+        ICarRepository carRepository,
+        IRentalRepository rentalRepository,
+        INotificationSender notificationSender)
     {
         this.carRepository = carRepository;
         this.rentalRepository = rentalRepository;
+        this.notificationSender = notificationSender;
     }
 
     public Rental Create(CreateRentalRequest request)
@@ -37,6 +42,10 @@ public sealed class CreateRentalService
         var rental = new Rental(rentalId, request.UserId, request.CarId, period, totalPrice);
 
         rentalRepository.Add(rental);
+
+        notificationSender.Send(
+            $"Создана новая аренда №{rentalId}. Автомобиль: {car.Brand} {car.Model}.");
+
         return rental;
     }
 }
