@@ -26,8 +26,20 @@ artifacts/
 coverage*.json
 coverage*.xml
 
+# Local PostgreSQL credentials
+.env
+.env.*
+!.env.example
+
 # OS
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+
+/CarRental.Domain.Tests/
+/CarRental.Application.Tests/
+/README.md
+
+/CarRental.Infrastructure/InMemoryCarRepository.cs
+/CarRental.Infrastructure/InMemoryRentalRepository.cs

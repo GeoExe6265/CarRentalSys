@@ -9,8 +9,10 @@ public class Car
     public decimal PricePerDay { get; private set; }
     public CarStatus Status { get; private set; }
 
-    public Car(string brand, string model, int year, decimal pricePerDay)
+    public Car(int id, string brand, string model, int year, decimal pricePerDay)
     {
+        if (id <= 0)
+            throw new DomainException("Идентификатор автомобиля должен быть больше нуля.");
         if (string.IsNullOrWhiteSpace(brand))
             throw new DomainException("Марка автомобиля не может быть пустой.");
         if (string.IsNullOrWhiteSpace(model))
@@ -20,6 +22,7 @@ public class Car
         if (pricePerDay <= 0)
             throw new DomainException("Цена за день должна быть больше нуля.");
 
+        Id = id;
         Brand = brand.Trim();
         Model = model.Trim();
         Year = year;

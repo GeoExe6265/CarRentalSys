@@ -1,0 +1,22 @@
+name: carrental
+
+services:
+  db:
+    image: postgres:17
+    container_name: carrental-db
+    environment:
+      POSTGRES_DB: carrental
+      POSTGRES_USER: carrental
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or the environment}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "carrental", "-d", "carrental"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:

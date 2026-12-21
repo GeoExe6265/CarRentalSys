@@ -1,36 +1,39 @@
 using CarRental.Application;
-using CarRental.Domain;
 using CarRental.Infrastructure;
+using CarRental.Web;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<ICarRepository, InMemoryCarRepository>();
-builder.Services.AddSingleton<IRentalRepository, InMemoryRentalRepository>();
+var connectionString = builder.Configuration.GetConnectionString("CarRental")
+    ?? throw new InvalidOperationException("Set the ConnectionStrings__CarRental environment variable.");
+
+builder.Services.AddDbContext<CarRentalDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddScoped<ICarRepository, PostgresCarRepository>();
+builder.Services.AddScoped<IRentalRepository, PostgresRentalRepository>();
 builder.Services.AddScoped<CreateRentalService>();
+builder.Services.AddScoped<CarCatalogueService>();
+builder.Services.AddScoped<RentalManagementService>();
 
 var app = builder.Build();
 
-app.MapPost("/rentals", CreateRental);
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.MapGet("/cars", (CarCatalogueService catalogueService) => Results.Ok(catalogueService.GetAllCars()));
+app.MapGet("/cars/{id:int}", GetCarById);
+app.MapRentalEndpoints();
 
 app.Run();
 
-static IResult CreateRental(CreateRentalRequest request, CreateRentalService createRentalService)
+static IResult GetCarById(int id, CarCatalogueService catalogueService)
 {
     try
     {
-        var rental = createRentalService.Create(request);
-        return Results.Json(rental, statusCode: StatusCodes.Status201Created);
+        return Results.Ok(catalogueService.GetCarById(id));
     }
     catch (KeyNotFoundException exception)
     {
         return Results.NotFound(new { error = exception.Message });
-    }
-    catch (DomainException exception)
-    {
-        return Results.BadRequest(new { error = exception.Message });
-    }
-    catch (InvalidOperationException exception)
-    {
-        return Results.Conflict(new { error = exception.Message });
     }
 }

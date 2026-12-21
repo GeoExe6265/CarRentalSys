@@ -10,8 +10,17 @@ public class Rental
     public RentalStatus Status { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
-    public Rental(string userId, int carId, RentalPeriod period, decimal totalPrice, DateTime? createdAt = null)
+    private Rental()
     {
+        // EF Core fills these properties when materializing a stored rental.
+        UserId = null!;
+        Period = null!;
+    }
+
+    public Rental(int id, string userId, int carId, RentalPeriod period, decimal totalPrice, DateTime? createdAt = null)
+    {
+        if (id <= 0)
+            throw new DomainException("Идентификатор аренды должен быть больше нуля.");
         if (string.IsNullOrWhiteSpace(userId))
             throw new DomainException("Не указан пользователь.");
         if (carId <= 0)
@@ -20,6 +29,7 @@ public class Rental
         if (totalPrice < 0)
             throw new DomainException("Стоимость аренды не может быть отрицательной.");
 
+        Id = id;
         UserId = userId;
         CarId = carId;
         Period = period;

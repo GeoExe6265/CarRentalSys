@@ -24,15 +24,21 @@ public sealed class CreateRentalService
             throw new InvalidOperationException($"Car {request.CarId} cannot be rented in status {car.Status}.");
 
         var period = new RentalPeriod(request.Start, request.End);
-        var rentals = rentalRepository.GetByCarId(request.CarId);
+        return rentalRepository.ExecuteForCar(car.Id, () => CreateBooking(car, request.UserId, period));
+    }
+
+    private Rental CreateBooking(Car car, string userId, RentalPeriod period)
+    {
+        var rentals = rentalRepository.GetByCarId(car.Id);
         var hasBlockingOverlap = rentals.Any(rental =>
             rental.Status is (RentalStatus.Created or RentalStatus.Active) && rental.Period.Overlaps(period));
 
         if (hasBlockingOverlap)
-            throw new InvalidOperationException($"Car {request.CarId} already has a booking during the requested period.");
+            throw new InvalidOperationException($"Car {car.Id} already has a booking during the requested period.");
 
         var totalPrice = car.PricePerDay * period.GetDays();
-        var rental = new Rental(request.UserId, request.CarId, period, totalPrice);
+        var rentalId = rentalRepository.GetNextId();
+        var rental = new Rental(rentalId, userId, car.Id, period, totalPrice);
         rentalRepository.Add(rental);
         return rental;
     }
