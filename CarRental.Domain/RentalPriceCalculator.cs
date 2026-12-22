@@ -1,4 +1,4 @@
-namespace CarRental.Domain.Pricing;
+namespace CarRental.Domain;
 
 public sealed class RentalPriceCalculator : IRentalPriceCalculator
 {

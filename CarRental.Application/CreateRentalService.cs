@@ -7,15 +7,18 @@ public sealed class CreateRentalService
     private readonly ICarRepository carRepository;
     private readonly IRentalRepository rentalRepository;
     private readonly INotificationSender notificationSender;
+    private readonly IRentalPriceCalculator priceCalculator;
 
     public CreateRentalService(
         ICarRepository carRepository,
         IRentalRepository rentalRepository,
-        INotificationSender notificationSender)
+        INotificationSender notificationSender,
+        IRentalPriceCalculator priceCalculator)
     {
         this.carRepository = carRepository;
         this.rentalRepository = rentalRepository;
         this.notificationSender = notificationSender;
+        this.priceCalculator = priceCalculator;
     }
 
     public Rental Create(CreateRentalRequest request)
@@ -36,7 +39,7 @@ public sealed class CreateRentalService
         if (hasBlockingOverlap)
             throw new InvalidOperationException($"Car {request.CarId} already has a booking during the requested period.");
 
-        var totalPrice = car.PricePerDay * period.GetDays();
+        var totalPrice = priceCalculator.Calculate(car, period);
 
         var rentalId = rentalRepository.GetNextId();
         var rental = new Rental(rentalId, request.UserId, request.CarId, period, totalPrice);

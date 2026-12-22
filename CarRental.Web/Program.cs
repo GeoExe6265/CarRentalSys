@@ -1,6 +1,7 @@
 using CarRental.Application;
 using CarRental.Infrastructure;
 using CarRental.Web;
+using CarRental.Domain;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Services.AddScoped<CreateRentalService>();
 builder.Services.AddScoped<CarCatalogueService>();
 builder.Services.AddScoped<RentalManagementService>();
 builder.Services.AddScoped<INotificationSender, ConsoleNotificationSender>();
+builder.Services.AddScoped<IRentalPriceRule, BaseRentalPriceRule>();
+builder.Services.AddScoped<IRentalPriceCalculator, RentalPriceCalculator>();
 
 var app = builder.Build();
 
